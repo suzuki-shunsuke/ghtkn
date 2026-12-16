@@ -167,7 +167,10 @@ gh shows almost the same message when you really don't have write access, so che
 1. Check whether gh used ghtkn's token. Run `gh auth status` the same way you ran the failed command: through the wrapper of `gh`, just run it; if you ran `ghtkn exec -e GH_TOKEN -- gh ...`, run it in that form. Specify the same app (e.g. `GHTKN_APP`) too.
 
     ```sh
+    # through the wrapper of gh
     gh auth status
+    # through ghtkn exec
+    ghtkn exec -e GH_TOKEN -- gh auth status
     ```
 
     If the prefix of the token isn't `ghu_`, gh didn't use ghtkn's token, and this section doesn't apply.
@@ -177,8 +180,13 @@ gh shows almost the same message when you really don't have write access, so che
     - If it is only `attaching files requires write access to the repository`, gh stopped before uploading because your permission on the repository is `READ` or `TRIAGE`. You may need write access for what the command does besides attaching files, but write access doesn't make `--attach` work either. Check the permission with the same token you ran the failed command with:
 
         ```sh
+        # through the wrapper of gh
         gh repo view <owner>/<repo> --json viewerPermission
+        # through ghtkn exec
+        ghtkn exec -e GH_TOKEN -- gh repo view <owner>/<repo> --json viewerPermission
         ```
+
+        Specify the same app (e.g. `GHTKN_APP`) as the failed command.
 
         `ADMIN`, `MAINTAIN`, and `WRITE` mean you have write access.
 
